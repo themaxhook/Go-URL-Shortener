@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" placeholder="Enter URL" id="1">
+    <input type="button" value="Click me!" onclick="shortener()">
+    <div id="3" style="height:20px ;width:177px; background-color:red"></div>
+</body>
+<script>
+
+async function shortener(){
+let inputField = document.getElementById("1");
+let longURL = inputField.value;
+let div  = document.getElementById("3")
+try{
+    const response = await fetch("http://localhost:8080/add", {
+    method:"POST",
+    headers:{//these are headers and this tells go server hi this req contain json data so treat accordingly
+        "Content-Type":"application/json"
+    },
+    body:JSON.stringify({long_url:longURL})//first we create javascript object and then stringify it 
+})
+if (!response.ok) throw new Error("Server error");
+const result = await response.text();
+div.innerText = result;
+}
+catch (error) {
+        // This will now show you the SPECIFIC error (like CORS or Network error)
+        div.innerText = "Error: " + error.message;
+    }
+}
+</script>
+</html>
